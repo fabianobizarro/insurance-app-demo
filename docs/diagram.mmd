@@ -1,0 +1,30 @@
+```mermaid
+C4Container
+  title Insurance App – Cloudflare Workers
+
+  Person(user, "User", "Interacts with the insurance app")
+
+  System_Boundary(cf, "Cloudflare Workers system boundary") {
+    Container(app, "App", "Worker", "Frontend & routing")
+
+    Container(policy_api, "Policy API", "Worker", "CRUD policies")
+    Container(risk_analysis, "Risk Analysis", "Worker", "Score risk")
+    Container(pdf_creator, "PDF Creator", "Worker", "Generate docs")
+
+    ContainerDb(insurance_db, "Insurance DB", "D1 / SQLite", "Stores policy data at the edge")
+    Container(queue, "Queue", "Cloudflare Queue", "Async PDF jobs")
+    ContainerDb(file_bucket, "File Bucket", "R2 / Object Storage", "Stores generated PDFs")
+  }
+
+  Rel(user, app, "HTTPS")
+  Rel(app, policy_api, "calls")
+  Rel(app, risk_analysis, "calls")
+  Rel(app, pdf_creator, "calls")
+
+  Rel(policy_api, insurance_db, "reads/writes")
+  Rel(risk_analysis, insurance_db, "reads/writes")
+
+  Rel(pdf_creator, queue, "enqueues job")
+  Rel(queue, file_bucket, "triggers write", "async")
+  Rel(pdf_creator, file_bucket, "writes PDF", "async")
+```

@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "queues": {
+    "producers": [
+      {
+        "queue": "insurance-policy",
+        "binding": "insurance_queue",
+        "remote": false,
+      },
+    ],
+  },
+  "d1_databases": [
+    {
+      "binding": "insurance_db",
+      "database_name": "insurance-db",
+      "database_id": "fc0aef93-461f-4f35-a6ef-59fd213548c8",
+      "remote": true
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "issuance_workflow",
+      "class_name": "PolicyIssuanceWorkflow",
+      "name": "issuance-policy-workflow",
+    }
+  ],
+  "ai": {
+		"binding": "ai",
+		"remote": true
+	},
+	"r2_buckets": [
+		{
+			"binding": "bucket",
+			"bucket_name": "insurance-bucket",
+			"remote": true
+		}
+	],
+  "vars": {
+    "API_KEY": "",
+  },
+}

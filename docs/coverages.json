@@ -1,0 +1,40 @@
+{
+  "policy_summary": "Travel Insurance Coverages",
+  "disclaimer": "Coverage levels and eligibility are subject to the policy's specific terms and conditions.",
+  "coverages": [
+    {
+      "category": "Medical & Accident",
+      "description": "Protection against physical illness and injury while traveling.",
+      "items": [
+        "Medical Assistance: Coverage for sudden illness or injury.",
+        "Emergency Treatment: Funds to cover necessary medical care.",
+        "Medical Repatriation: Cost of transporting you back to your home country.",
+        "Accident Coverage: Specific protection against accidental injuries."
+      ]
+    },
+    {
+      "category": "Trip Disruption & Cancellation",
+      "description": "Financial protection related to inability to complete or start the journey.",
+      "items": [
+        "Trip Cancellation: Coverage if the trip must be canceled before departure due to a covered reason.",
+        "Trip Interruption: Coverage for non-refundable costs if the trip must be cut short."
+      ]
+    },
+    {
+      "category": "Possessions & Luggage",
+      "description": "Protection for personal belongings during transit.",
+      "items": [
+        "Baggage Loss: Coverage for the monetary value of lost luggage.",
+        "Baggage Delay: Coverage for essential expenses if luggage is delayed."
+      ]
+    },
+    {
+      "category": "Miscellaneous & Emergency",
+      "description": "General protections for unforeseen financial risks.",
+      "items": [
+        "Personal Liability: Protection if you accidentally cause damage or injury to a third party.",
+        "Emergency Expenses: Coverage for unforeseen, necessary costs incurred during the trip."
+      ]
+    }
+  ]
+}

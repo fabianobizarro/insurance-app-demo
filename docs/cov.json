@@ -1,0 +1,84 @@
+{
+  "insurance_document": {
+    "document_type": "Visa Travel Insurance Certificate",
+    "product_name": "Visa Infinite Travel Insurance",
+    "insurer": "AIG Seguros Brasil S/A",
+    "broker": "APOLIX Corretora de Seguros LTDA",
+    "regulator": "SUSEP",
+    "coverage_nature": "Non-contributory (Included with card)"
+  },
+  "coverage_limits": [
+    {
+      "coverage_type": "Medical & Hospital Expenses",
+      "limit_usd": 175000,
+      "currency_usd": "USD",
+      "limit_brl": 3200000,
+      "currency_brl": "BRL",
+      "notes": "Reimbursement-based, not direct payment like private health insurance"
+    },
+    {
+      "coverage_type": "Baggage Loss",
+      "limit_usd": 3500,
+      "currency_usd": "USD",
+      "limit_brl": 11500,
+      "currency_brl": "BRL"
+    },
+    {
+      "coverage_type": "Baggage Delay",
+      "limit_usd": 600,
+      "currency_usd": "USD",
+      "limit_brl": 1980,
+      "currency_brl": "BRL"
+    },
+    {
+      "coverage_type": "Trip Cancellation",
+      "limit_usd": 4500,
+      "currency_usd": "USD",
+      "limit_brl": 14850,
+      "currency_brl": "BRL"
+    },
+    {
+      "coverage_type": "Trip Interruption",
+      "limit_usd": 4500,
+      "currency_usd": "USD",
+      "limit_brl": 14850,
+      "currency_brl": "BRL"
+    },
+    {
+      "coverage_type": "Accidental Death or Disability",
+      "limit_usd": 1000000,
+      "currency_usd": "USD",
+      "limit_brl": 3200000,
+      "currency_brl": "BRL"
+    },
+    {
+      "coverage_type": "Personal Liability",
+      "limit_usd": 1000000,
+      "currency_usd": "USD",
+      "limit_brl": null,
+      "currency_brl": null
+    }
+  ],
+  "claim_conditions": {
+    "is_health_insurance": false,
+    "reimbursement_period_days": 120,
+    "payment_method": "Reimbursement",
+    "geographical_scope": "Worldwide (excluding Brazil) & Domestic (Brazil)"
+  },
+  "emergency_contacts": {
+    "visa_emergency_assistance": {
+      "phone_national": "0800 891 3679",
+      "phone_international": "+55 21 2569-6000",
+      "schedule": "Mon-Sat, 06h-23h"
+    },
+    "aig_claims": {
+      "phone": "0800 726 6130"
+    }
+  },
+  "disclaimers": [
+    "Travel Insurance is not health insurance.",
+    "Coverage amounts and terms may vary based on travel destination (International vs. Domestic).",
+    "Coverage usually requires cardholders who pay ticket balance using the eligible Visa credit card.",
+    "Keep all receipts, medical reports, and police reports when traveling."
+  ]
+}

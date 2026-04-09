@@ -1,0 +1,90 @@
+{
+  "start_date": "2026-06-01",
+  "end_date": "2026-06-30",
+  "insured": {
+    "first_name": "Fabiano",
+    "last_name": "Bizarro",
+    "birth_date": "1194-02-21",
+    "document": "12345678910",
+    "phone": "5531912345678",
+    "email": "email@fabiano.com",
+    "address": {
+      "line1": "21 Normandy Street, Somewhere",
+      "line2": "Brazil",
+    },
+  },
+  "coverages": [
+    {
+      "coverage": "Medical and Hospital Expenses When Traveling Abroad (DMHO)",
+      "insured_amount": 175000,
+    },
+    {
+      "coverage": "Dental Expenses While Traveling Abroad (DO)",
+      "insured_amount": 7500,
+    },
+    {
+      "coverage": "Repatriation of Mortal Remains",
+      "insured_amount": 100000,
+    },
+    {
+      "coverage": "Emergency Medical Repatriation",
+      "insured_amount": 100000,
+    },
+    {
+      "coverage": "Medical Evacuation",
+      "insured_amount": 100000,
+    },
+    {
+      "coverage": "Early Return of Eligible Person",
+      "insured_amount": 30000,
+    },
+    {
+      "coverage": "Extension of Stay",
+      "insured_amount": 2000,
+    },
+    {
+      "coverage": "Companion in Case of Extended Hospitalization",
+      "insured_amount": 12000,
+    },
+    {
+      "coverage": "Impatient Cash Benefit",
+      "insured_amount": 6000,
+    },
+    {
+      "coverage": "Business Class Return",
+      "insured_amount": 7500,
+    },
+    {
+      "coverage": "Pet Kennel Expenses",
+      "insured_amount": 650,
+    },
+    {
+      "coverage": "VIP Transportation Expenses",
+      "insured_amount": 2500,
+    },
+    {
+      "coverage": "Additional Expenses in Case of Accident",
+      "insured_amount": 300,
+    },
+    {
+      "coverage": "Baggage Delay (Enhanced)",
+      "insured_amount": 600,
+    },
+    {
+      "coverage": "Baggage Loss",
+      "insured_amount": 3500,
+    },
+    {
+      "coverage": "Trip Delay (Enhanced)",
+      "insured_amount": 200,
+    },
+    {
+      "coverage": "Trip Cancellation",
+      "insured_amount": 4500,
+    },
+    {
+      "coverage": "Missed Connection (Enhanced)",
+      "insured_amount": 300,
+    },
+  ],
+}
