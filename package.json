@@ -5,6 +5,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "bunx wrangler dev -c packages/api/wrangler.jsonc -c packages/policy-queue-worker/wrangler.jsonc"
+    "dev:debug": "bunx wrangler dev -c packages/api/wrangler.jsonc --log-level debug",
+    "dev": "bunx wrangler dev -c packages/api/wrangler.jsonc"
   }
 }

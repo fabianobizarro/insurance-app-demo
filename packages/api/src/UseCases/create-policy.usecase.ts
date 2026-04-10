@@ -13,7 +13,7 @@ export class CreatePolicyUseCase implements UseCase<PolicySchema, Policy> {
 	constructor(d1Database: D1Database) {
 		this.db = drizzle(d1Database);
 	}
-    public async execute(requestData: PolicySchema): Promise<Policy> {
+	public async execute(requestData: PolicySchema): Promise<Policy> {
 		const policyRepo = new PolicyRepository(this.db);
 		const insuredRepo = new InsuredRepository(this.db);
 		const coveragesRepo = new CoveragesRepository(this.db);
