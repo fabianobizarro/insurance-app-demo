@@ -15,6 +15,13 @@
       "when": 1775759542411,
       "tag": "0001_bright_unicorn",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1775832398124,
+      "tag": "0002_add-premium",
+      "breakpoints": true
     }
   ]
 }

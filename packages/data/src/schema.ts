@@ -6,6 +6,10 @@ export const policies = sqliteTable("policies", {
 	end_date: text().notNull(),
 	status: text(),
 	created_at: text().notNull(),
+	risk_premium: real(),
+	commercial_premium: real(),
+	gross_premium: real(),
+	premium: real(),
 });
 
 export const insured = sqliteTable("insured", {

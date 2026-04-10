@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
+import type { PolicyStatus } from "../policy-status";
 import { coverages, insured, policies } from "../schema";
-import { PolicyStatus } from "../policy-status";
 
 export class PolicyRepository {
 	constructor(private readonly db: DrizzleD1Database) {}

@@ -27,7 +27,7 @@ export const policySchema = z.object({
 	coverages: z.array(coverageSchema).min(1),
 });
 
-export type Policy = z.infer<typeof policySchema>;
-export type Insured = z.infer<typeof insuredSchema>;
-export type Coverage = z.infer<typeof coverageSchema>;
-export type Address = z.infer<typeof addressSchema>;
+export type PolicySchema = z.infer<typeof policySchema>;
+export type InsuredSchema = z.infer<typeof insuredSchema>;
+export type CoverageSchema = z.infer<typeof coverageSchema>;
+export type AddressSchema = z.infer<typeof addressSchema>;

@@ -6,19 +6,18 @@ import {
 
 type WorkflowParams = {
 	policyId: string;
-}
+};
 
 export class PolicyIssuanceWorkflow extends WorkflowEntrypoint<
 	CloudflareBindings,
 	WorkflowParams
 > {
-  async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
-
+	async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
 		const data = await step.do("fetch data", async () => {
 			const response = await fetch("https://api.cloudflare.com/client/v4/ips");
-      const json = await response.json<any>();
-      console.log(json);
-      return json;
+			const json = await response.json<any>();
+			console.log(json);
+			return json;
 		});
 
 		await step.sleep("pause", "20 seconds");

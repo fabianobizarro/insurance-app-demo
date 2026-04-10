@@ -7,7 +7,9 @@
 	"exports": {
 		".": "./src/index.ts",
 		"./schema": "./src/schema.ts",
-		"./db": "./src/db.ts"
+		"./db": "./src/db.ts",
+		"./domain": "./src/domain.ts",
+		"./repositories": "./src/repositories/**"
 	},
 	"scripts": {
 		"db:generate": "bun run drizzle-kit generate",
