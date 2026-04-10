@@ -3,7 +3,10 @@
   "name": "api",
   "main": "src/index.ts",
   "compatibility_date": "2026-04-08",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    "no_websocket_standard_binary_type"
+  ],
   "d1_databases": [
     {
       "binding": "insurance_db",
@@ -20,16 +23,19 @@
     }
   ],
   "ai": {
-		"binding": "ai",
-		"remote": true
-	},
-	"r2_buckets": [
-		{
-			"binding": "bucket",
-			"bucket_name": "insurance-bucket",
-			"remote": false
-		}
-	],
+    "binding": "ai",
+    "remote": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "bucket",
+      "bucket_name": "insurance-bucket",
+      "remote": false
+    }
+  ],
+  "browser": {
+    "binding": "browser"
+  },
   "vars": {
     "API_KEY": "",
   },

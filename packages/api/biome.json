@@ -11,7 +11,9 @@
 	},
 	"formatter": {
 		"enabled": true,
-		"indentStyle": "tab"
+		"indentStyle": "space",
+		"indentWidth":4,
+		"trailingNewline": true
 	},
 	"linter": {
 		"enabled": true,
