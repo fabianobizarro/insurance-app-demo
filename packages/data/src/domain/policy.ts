@@ -8,6 +8,8 @@ import { Money } from "./money";
 import { PolicyId } from "./policy-id";
 import type { CoverageRow, InsuredRow, PolicyInsert, PolicyRow } from "./types";
 
+export type PolicyStatus = 'created'| 'processsing' | 'done';
+
 const POLICY_STATUSES = ["created", "processsing", "done"] as const;
 
 export class Policy {
@@ -23,6 +25,7 @@ export class Policy {
 		public readonly commercialPremium: Money | null,
 		public readonly grossPremium: Money | null,
 		public readonly premium: Money | null,
+		public readonly riskAnalysis: string | null,
 		insured: Insured | null,
 		coverages: Coverage[],
 	) {
@@ -40,6 +43,7 @@ export class Policy {
 		commercialPremium?: number | null;
 		grossPremium?: number | null;
 		premium?: number | null;
+		riskAnalysis?: string | null;
 		insured?: Insured | null;
 		coverages?: Coverage[];
 	}): Policy {
@@ -59,6 +63,7 @@ export class Policy {
 				: Money.create(input.commercialPremium),
 			input.grossPremium == null ? null : Money.create(input.grossPremium),
 			input.premium == null ? null : Money.create(input.premium),
+			input.riskAnalysis ?? null,
 			input.insured ?? null,
 			input.coverages ?? [],
 		);
@@ -79,6 +84,7 @@ export class Policy {
 			commercialPremium: input.policy.commercial_premium ?? null,
 			grossPremium: input.policy.gross_premium ?? null,
 			premium: input.policy.premium ?? null,
+			riskAnalysis: input.policy.risk_analysis ?? null,
 			insured: input.insured ? Insured.fromPersistence(input.insured) : null,
 			coverages: (input.coverages ?? []).map(Coverage.fromPersistence),
 		});
@@ -128,6 +134,7 @@ export class Policy {
 			commercial_premium: this.commercialPremium?.toNumber(),
 			gross_premium: this.grossPremium?.toNumber(),
 			premium: this.premium?.toNumber(),
+			risk_analysis: this.riskAnalysis,
 		};
 	}
 
@@ -141,6 +148,7 @@ export class Policy {
 		commercialPremium: number | null;
 		grossPremium: number | null;
 		premium: number | null;
+		riskAnalysis: string | null;
 		insured: ReturnType<Insured["toJson"]> | null;
 		coverages: ReturnType<Coverage["toJson"]>[];
 	} {
@@ -154,6 +162,7 @@ export class Policy {
 			commercialPremium: this.commercialPremium?.toJson() ?? null,
 			grossPremium: this.grossPremium?.toJson() ?? null,
 			premium: this.premium?.toJson() ?? null,
+			riskAnalysis: this.riskAnalysis,
 			insured: this.insuredMember?.toJson() ?? null,
 			coverages: this.coverageItems.map((c) => c.toJson()),
 		};
@@ -169,6 +178,7 @@ export class Policy {
 		commercialPremium: number | null;
 		grossPremium: number | null;
 		premium: number | null;
+		riskAnalysis: string | null;
 		insured: ReturnType<Insured["toJson"]> | null;
 		coverages: ReturnType<Coverage["toJson"]>[];
 	}): Policy {
@@ -182,6 +192,7 @@ export class Policy {
 			commercialPremium: json.commercialPremium,
 			grossPremium: json.grossPremium,
 			premium: json.premium,
+			riskAnalysis: json.riskAnalysis,
 			insured: json.insured ? Insured.fromJson(json.insured) : null,
 			coverages: json.coverages.map((c) => Coverage.fromJson(c)),
 		});

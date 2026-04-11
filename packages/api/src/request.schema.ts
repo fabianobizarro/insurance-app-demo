@@ -29,10 +29,8 @@ export const policySchema = z.object({
 
 export const updatePolicySchema = z.object({
     id: z.string(),
-    start_date: z.iso.date().optional(),
-    end_date: z.iso.date().optional(),
-    insured: insuredSchema.optional(),
-    coverages: z.array(coverageSchema).min(1).optional(),
+    riskAnalysis: z.string().nullable().optional(),
+    status: z.enum(["created", "processsing", "done"]).nullable().optional(),
 });
 
 export type PolicySchema = z.infer<typeof policySchema>;

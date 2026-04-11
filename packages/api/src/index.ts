@@ -12,6 +12,7 @@ import {
   GenerateRiskAnalysisUseCase,
   GetPolicyUseCase,
   UpdatePolicyPremiumUseCase,
+  UpdatePolicyUseCase,
 } from "./UseCases";
 import { GeneratePolicyFileUseCase } from "./UseCases/generate-policy-file.usecase";
 
@@ -90,89 +91,113 @@ export class PolicyIssuanceWorkflow extends WorkflowEntrypoint<
   WorkflowParams
 > {
   async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
+
+    /**
+     * Fetch Policy data
+     */
     const policy = await step.do("Fetch policy data", async () => {
-      try {
-        const getPolicy = new GetPolicyUseCase(this.env.insurance_db);
-        const policy = await getPolicy.execute(
-          event.payload.policyId as string,
-        );
+      const getPolicy = new GetPolicyUseCase(this.env.insurance_db);
+      const policy = await getPolicy.execute(
+        event.payload.policyId as string,
+      );
 
-        if (!policy)
-          throw new NonRetryableError(
-            `Policy not found with id ${event.payload.policyId}`,
-          );
-
-        console.log("step ok - policy id ", policy.id.toString());
-        return policy.toJson();
-      } catch (error) {
-        console.log(error);
+      if (!policy)
         throw new NonRetryableError(
           `Policy not found with id ${event.payload.policyId}`,
         );
-      }
+
+      console.log("Fetching Policy data OK - ", policy.id.toString());
+      return policy.toJson();
     });
 
+    /*
+     * Update policy status to "processing"
+     */
+    await step.do("update policy status", async () => {
+      const update = new UpdatePolicyUseCase(this.env.insurance_db);
+      await update.execute({
+        policyId: policy.id.toString(),
+        status: "processsing",
+      });
+      console.log(`Updating Policy data OK - ${policy.id}`);
+    });
+
+    /**
+     * Calculate policy premium
+     */
     const policyPremium = await step.do(
       "calculate policy premium",
       async () => {
-        console.log("CALCULATING POLICY PREMIUM");
-
         const calculatePremium = new CalculatePremiumUseCase();
         const policyPremium = await calculatePremium.execute(
           Policy.fromJson(policy),
         );
 
-        console.log("OK - ", policyPremium);
+        console.log("Calculating Policy Premium OK ", policyPremium);
         return policyPremium;
       },
     );
 
+    /**
+     * Update policy premium on db
+     */
     await step.do("update policy premium on db", async () => {
-      console.log("UPDATING POLICY PREMIUM ON DB");
-
-      const useCase = new UpdatePolicyPremiumUseCase(this.env.insurance_db);
+      const useCase = new UpdatePolicyPremiumUseCase(
+        this.env.insurance_db,
+      );
 
       await useCase.execute({
         premium: policyPremium,
         policy: Policy.fromJson(policy),
       });
 
-      console.log(`UPDATE OK`);
+      console.log(`Updatind Policy data - OK`);
     });
 
-    const riskDescription = await step.do("generate policy risky description", async () => {
+    /**
+     * Generate Risk Analysis
+     */
+    const risk = await step.do(
+      "generate policy risky description",
+      async () => {
+        const useCase = new GenerateRiskAnalysisUseCase(this.env.ai);
 
-      console.log("GENERATING RISK DESCRIPTION");
+        const result = await useCase.execute(Policy.fromJson(policy));
+        console.log(`Generating Risk Analysis - OK`);
 
-      const useCase = new GenerateRiskAnalysisUseCase(this.env.ai);
+        return result;
+      },
+    );
 
-      return await useCase.execute(Policy.fromJson(policy));
-    });
+    /**
+     * Generate PDF file
+     */
+    await step.do("generate pdf file", async () => {
+      const useCase = new GeneratePolicyFileUseCase(
+        this.env.bucket,
+        this.env.browser,
+      );
 
-    const bucketResponse = step.do("generate pdf file", async () => {
-
-      const useCase = new GeneratePolicyFileUseCase(this.env.bucket, this.env.browser);
-
-      // add risk description here, to avoid update the db
+      policy.status = 'done';
       const result = await useCase.execute(Policy.fromJson(policy));
-
-      console.log('OOOOKKKKK ', result);
+      console.log(`Generating PDF file - OK`);
 
       return result;
     });
 
-
     /**
-     * next steps
-     * update policy when ruynning the workflow -> status in progress?
-     * add risk analysis field to th epolicy domain and database
-     * update the policy at the end of the provcesse -> status done and risk added
+     * Update policy data on db
      */
+    await step.do("update policy data", async () => {
+      const update = new UpdatePolicyUseCase(this.env.insurance_db);
 
-    const policyUpdate = step.do("update policy data", async () => {
+      await update.execute({
+        policyId: policy.id,
+        riskAnalysis: risk.analysis,
+        status: "done",
+      });
 
+      console.log(`Updatind Policy data OK`);
     });
-
-    return policyUpdate;
   }
 }
