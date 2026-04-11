@@ -71,16 +71,13 @@ function markdownToHtml(markdown: string): string {
 
     // Blockquotes
     html = html.replace(/^&gt;\s+(.+)$/gm, "<blockquote>$1</blockquote>");
-    html = html.replace(
-        /(<blockquote>.*<\/blockquote>\n?)+/g,
-        (match) => {
-            const content = match
-                .replace(/<\/?blockquote>/g, "")
-                .trim()
-                .replace(/\n/g, "<br />");
-            return `<blockquote>${content}</blockquote>`;
-        },
-    );
+    html = html.replace(/(<blockquote>.*<\/blockquote>\n?)+/g, (match) => {
+        const content = match
+            .replace(/<\/?blockquote>/g, "")
+            .trim()
+            .replace(/\n/g, "<br />");
+        return `<blockquote>${content}</blockquote>`;
+    });
 
     // Paragraphs - wrap remaining text lines that aren't already wrapped
     const lines = html.split("\n");
@@ -150,7 +147,9 @@ export function renderPolicyDocument(policy: Policy): string {
               .join(", ")
         : "N/A";
 
-    const riskAnalysis = markdownToHtml(data.riskAnalysis || "No risk analysis available.");
+    const riskAnalysis = markdownToHtml(
+        data.riskAnalysis || "No risk analysis available.",
+    );
 
     return `<!DOCTYPE html>
 <html lang="en">
