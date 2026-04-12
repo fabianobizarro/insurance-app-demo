@@ -34,6 +34,13 @@ export default {
             });
         }
 
+        if (request.method !== "POST")
+            return new Response("Bad Request", { status: 400 });
+
+        if (request.headers.get("x-api-key") !== env.API_KEY) {
+            return new Response("Unauthorized", { status: 401 });
+        }
+
         const body = await request.json();
 
         const validationResult = await policySchema.safeParseAsync(body);

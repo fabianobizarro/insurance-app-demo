@@ -18,8 +18,15 @@ export class PolicyRepository {
 	}
 
 	async getAllPolicies() {
-		const result = await this.db.select().from(policies).all();
-		return result;
+    const query = this.db
+      .select({
+        policy: policies,
+        insured: insured,
+      })
+      .from(policies)
+      .leftJoin(insured, eq(insured.policy_id, policies.id));
+
+    return await query.all();
 	}
 
 	async createPolicy(data: {

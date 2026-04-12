@@ -31,7 +31,6 @@ export class GetPolicyUseCase implements UseCase<string, Policy | null> {
             coveragesRepo.getCoveragesByPolicyId(policyId),
         ]);
 
-        console.log("here?");
         return Policy.reconstitute({
             policy: policyData,
             insured: insured ?? null,

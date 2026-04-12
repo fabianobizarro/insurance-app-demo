@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "api",
+  "name": "insurance-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-04-08",
   "compatibility_flags": [
@@ -30,7 +30,7 @@
     {
       "binding": "bucket",
       "bucket_name": "insurance-bucket",
-      "remote": false
+      "remote": true
     }
   ],
   "browser": {
